@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-LANG_CODE="zh-CN"
+LANG_CODE="zh-TW"
 LOCAL_BIN="$HOME/.local/bin"
 DATA_DIR="${AGY_ZH_DATA_DIR:-$LOCAL_BIN}"
 ASSETS="$LOCAL_BIN/agy-i18n"
@@ -16,7 +16,7 @@ Antigravity 双入口中文启动器卸载脚本 (macOS)
   ./uninstall.sh [选项]
 
 选项:
-  --lang <code>  只卸载指定语言（默认 zh-CN）
+  --lang <code>  只卸载指定语言（默认 zh-TW）
   --dry-run      显示计划，不删除文件
   --purge      一并删除本地缓存的基础汉化词库脚本及日志
   -h, --help   显示帮助信息

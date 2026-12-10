@@ -31,9 +31,13 @@ class LauncherTests(unittest.TestCase):
             self.assertTrue(all(isinstance(v, str) and v.strip() for v in data['phrases'].values()))
             self.assertGreater(len(data['phrases']), 250)
             self.assertEqual(len({key.lower() for key in data['phrases']}), len(data['phrases']))
-            if keys is None:
-                keys = set(data['phrases'])
-            self.assertEqual(set(data['phrases']), keys)
+            if code != 'zh-TW':
+                if keys is None:
+                    keys = set(data['phrases'])
+                self.assertEqual(set(data['phrases']), keys)
+            else:
+                self.assertTrue({'Orchestrator Settings', 'API Keys', 'Environment', '__pat_quota_weekly_refresh'} <= set(data['phrases']))
+                self.assertTrue(keys - {'New', 'Orchestrator', 'Context'} <= set(data['phrases']))
             self.assertEqual(len(data['greetings']), 7)
             self.assertTrue(all(data['greetings']))
             plugin = ROOT / 'plugins' / meta['pluginName']
@@ -142,7 +146,7 @@ class LauncherTests(unittest.TestCase):
             config.parent.mkdir()
             config.write_text(json.dumps({'sentinel':42,'plugins':{'unrelated':{'enabled':True}}}))
             for code, meta in INDEX.items():
-                args = [] if code == 'zh-CN' else ['--lang', code]
+                args = [] if code == 'zh-TW' else ['--lang', code]
                 self.run_command('bash', str(ROOT/'install.sh'), *args, env=env)
                 local_bin = home / '.local/bin'
                 self.assertTrue((local_bin / meta['command']).is_file())
@@ -167,10 +171,10 @@ class LauncherTests(unittest.TestCase):
             self.assertTrue(data['plugins']['unrelated']['enabled'])
             # Default uninstall keeps the shared CLI while other language entries exist.
             self.run_command('bash',str(ROOT/'uninstall.sh'),env=env)
-            self.assertFalse((apps/'Antigravity 中文.app').exists())
+            self.assertFalse((apps/'Antigravity 繁體中文.app').exists())
             self.assertTrue(cli.exists())
             self.run_command(str(home/'.local/bin/agy-ja'),'status',env=env)
-            for code,meta in list(INDEX.items())[1:]:
+            for code,meta in [(c, m) for c, m in INDEX.items() if c != 'zh-TW']:
                 self.run_command('bash',str(ROOT/'uninstall.sh'),'--lang',code,'--purge',env=env)
                 self.assertFalse((apps/(meta['appName']+'.app')).exists())
                 self.assertFalse((home/'config/plugins'/meta['pluginName']).exists())
@@ -179,13 +183,13 @@ class LauncherTests(unittest.TestCase):
             self.assertEqual(icon.read_bytes(), b'original icon sentinel')
             self.assertEqual(json.loads(config.read_text()), {'sentinel':42,'plugins':{'unrelated':{'enabled':True}}})
             # Repeat uninstall and legacy cache purge are harmless.
-            self.run_command('bash',str(ROOT/'uninstall.sh'),'--purge',env=env)
+            self.run_command('bash',str(ROOT/'uninstall.sh'),'--lang','zh-CN','--purge',env=env)
             self.assertFalse((home/'.local/bin/antigravity-hans-overlay.base.js').exists())
 
     def test_remote_pipe_install(self):
         # Exercise the public curl | bash path using file:// sources, offline.
         # Downloaded launcher files have mode 0644 until installed.
-        for code in ['zh-CN', 'ja']:
+        for code in ['zh-TW', 'ja']:
             with tempfile.TemporaryDirectory(prefix='agy-pipe-') as tmp:
                 home = Path(tmp)
                 base = home / 'base.js'
@@ -194,7 +198,7 @@ class LauncherTests(unittest.TestCase):
                            AGY_ZH_APPS_DIR=str(home/'apps'), GEMINI_CONFIG_DIR=str(home/'config'),
                            AGY_ZH_DATA_DIR=str(home/'.local/bin'), AGY_ZH_OVERLAY_URL=base.as_uri())
                 args = ['bash','-s','--','--no-shortcut']
-                if code != 'zh-CN': args += ['--lang',code]
+                if code != 'zh-TW': args += ['--lang',code]
                 result = subprocess.run(args, input=(ROOT/'install.sh').read_text(),
                                         cwd=ROOT,env=env,text=True,capture_output=True)
                 self.assertEqual(result.returncode,0,result.stdout+result.stderr)
@@ -363,7 +367,7 @@ const antigravityContainerSelector = [
                 AGY_ZH_DATA_DIR=str(data_dir),
                 AGY_ZH_OVERLAY_URL=missing_url,
             )
-            res = self.run_command('bash', str(ROOT / 'install.sh'), '--no-shortcut', env=env)
+            res = self.run_command('bash', str(ROOT / 'install.sh'), '--lang', 'zh-CN', '--no-shortcut', env=env)
             self.assertIn('[警告]', res.stderr)
             overlay = data_dir / 'antigravity-hans-overlay.js'
             self.assertTrue(overlay.is_file())

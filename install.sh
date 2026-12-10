@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
-REPO_RAW_BASE="${AGY_ZH_REPO_RAW:-https://raw.githubusercontent.com/guuguo/antigravity-zh-launcher/main}"
-LANG_CODE="zh-CN"
+REPO_RAW_BASE="${AGY_ZH_REPO_RAW:-https://raw.githubusercontent.com/modseventeens/antigravity-zh-launcher/main}"
+LANG_CODE="zh-TW"
 UPDATE_ENGINE=false
 CREATE_SHORTCUT=true
 DRY_RUN=false
 usage() {
   cat <<'EOF'
-Antigravity 多语言独立启动器（默认：zh-CN / Antigravity 中文）
+Antigravity 多语言独立启动器（默认：zh-TW / Antigravity 繁體中文）
 用法: bash install.sh [--lang <code>] [--update-engine] [--no-shortcut] [--dry-run]
 语言: zh-CN zh-TW ja ko es fr de ru pt-BR
 --update-engine  刷新简体中文上游词库；其他语言随安装包更新

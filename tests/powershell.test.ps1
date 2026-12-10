@@ -41,7 +41,7 @@ foreach ($bad in @(@('--lang'),@('--lang','en'),@('--unknown'))) {
     try { Read-AgyOptions -Arguments $bad | Out-Null } catch { $failed = $true }
     if (-not $failed) { throw "Invalid arguments accepted: $bad" }
 }
-if ((Read-AgyOptions -Arguments @()).Lang -cne 'zh-CN') { throw 'Default language changed' }
+if ((Read-AgyOptions -Arguments @()).Lang -cne 'zh-TW') { throw 'Default language changed' }
 Write-Host 'PASS language arguments, defaults, rejected invalid inputs'
 $splitParts = @('PHASE|APP_LAUNCHED|58321' -split '\|', 2)
 if ($splitParts.Count -ne 2 -or $splitParts[0] -ne 'PHASE' -or $splitParts[1] -ne 'APP_LAUNCHED|58321') {
