@@ -17,22 +17,22 @@
     $AssetRoot = Join-Path $BinDir 'agy-i18n'
     $sourceRoot = if ($PSScriptRoot -and (Test-Path (Join-Path $PSScriptRoot 'locales\index.json'))) { $PSScriptRoot } else { $AssetRoot }
     # Legacy no-argument uninstall needs no downloaded helpers.
-    $Lang = 'zh-CN'
+    $Lang = 'zh-TW'
     $DryRun = $false
     if ($args.Count -gt 0) {
         . (Join-Path $sourceRoot 'lib\options.ps1')
         $options = Read-AgyOptions -Arguments $args -Switches @('--purge','-Purge','--dry-run','-DryRun')
         if ($options.Help) {
-            Write-Host 'uninstall.ps1 [--lang <code>] [--purge] [--dry-run] (default: zh-CN)'
+            Write-Host 'uninstall.ps1 [--lang <code>] [--purge] [--dry-run] (default: zh-TW)'
             return
         }
         $Lang = $options.Lang
         $Purge = $Purge -or $options.purge
         $DryRun = $options.dryrun
     }
-    $PluginName = 'antigravity-zh-prompt'
-    $ShortcutName = Resolve-ZhText 'Antigravity \u4e2d\u6587.lnk'
-    $CommandName = 'agy-zh'
+    $PluginName = 'antigravity-zh-tw-prompt'
+    $ShortcutName = Resolve-ZhText 'Antigravity \u7e41\u9ad4\u4e2d\u6587.lnk'
+    $CommandName = 'agy-zh-tw'
     if (Test-Path (Join-Path $sourceRoot 'locales\index.json')) {
         $index = Get-Content -Raw -Encoding UTF8 (Join-Path $sourceRoot 'locales\index.json') | ConvertFrom-Json
         $meta = $index.$Lang

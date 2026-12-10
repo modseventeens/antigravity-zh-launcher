@@ -226,3 +226,50 @@ console.log('PASS language switch ja -> ko -> original -> ko');
   assert.equal(window._VSCODE_NLS_MESSAGES[1], 'Copy');
   console.log('PASS 2.36 keys, protected selectors, and single-run patchNls');
 }
+{
+  // 2.38 繁體中文動態規則與專有名詞保留驗證。
+  const weekly = text('You have used some of your weekly limit, it will fully refresh in 5 days, 4 hours.');
+  const fiveHour = text('You have used some of your 5-hour limit, it will fully refresh in 4 hours, 32 minutes.');
+  const resets = text('Resets in 4d 17h');
+  const pctUsed = text('44% used');
+  const pctLeft = text('62% left');
+  const tokensOf = text('224.5K of 512K tokens');
+  const feedbackAs = text('Send feedback as user@example.com');
+  const plan = text('Your plan: Google AI Pro');
+  const effortParen = text('Gemini 4 Neon (High)');
+  const effortPlain = text('Gemini 4 Neon Medium');
+  const dateYmd = text('Jan 1, 2027');
+  const dateMd = text('Dec 1');
+  const schedMonthly = text('Monthly on the 1st at 9:00 AM');
+  const keepNew = text('New');
+  const keepOrch = text('Orchestrator');
+  const keepCtx = text('Context');
+  const nodes = [weekly, fiveHour, resets, pctUsed, pctLeft, tokensOf, feedbackAs, plan, effortParen, effortPlain, dateYmd, dateMd, schedMonthly, keepNew, keepOrch, keepCtx];
+  const document = {
+    readyState: 'complete', documentElement: {lang: 'en'},
+    createTreeWalker() { let i = 0; return {nextNode: () => nodes[i++] || null}; }
+  };
+  const window = {_VSCODE_NLS_MESSAGES: [], addEventListener(){}, removeEventListener(){}};
+  const context = vm.createContext({
+    window, document, Intl, Map, Node: {TEXT_NODE: 3}, NodeFilter: {SHOW_TEXT: 4, SHOW_ELEMENT: 1},
+    MutationObserver: class { observe() {} disconnect() {} }, queueMicrotask: () => {}
+  });
+  inject({context}, 'zh-TW');
+  assert.equal(weekly.nodeValue, '你已使用部分每週額度，將於 5 天 4 小時後完全重置。');
+  assert.equal(fiveHour.nodeValue, '你已使用部分每 5 小時額度，將於 4 小時 32 分鐘後完全重置。');
+  assert.equal(resets.nodeValue, '將於 4 天 17 小時後重置');
+  assert.equal(pctUsed.nodeValue, '已使用 44%');
+  assert.equal(pctLeft.nodeValue, '剩餘 62%');
+  assert.equal(tokensOf.nodeValue, '已用 224.5K / 共 512K tokens');
+  assert.equal(feedbackAs.nodeValue, '以 user@example.com 身分傳送意見回饋');
+  assert.equal(plan.nodeValue, '目前訂閱方案：Google AI Pro');
+  assert.equal(effortParen.nodeValue, 'Gemini 4 Neon (高)');
+  assert.equal(effortPlain.nodeValue, 'Gemini 4 Neon 中');
+  assert.equal(dateYmd.nodeValue, '2027 年 1 月 1 日');
+  assert.equal(dateMd.nodeValue, '12 月 1 日');
+  assert.equal(schedMonthly.nodeValue, '每月 1 日 9:00 AM');
+  assert.equal(keepNew.nodeValue, 'New');
+  assert.equal(keepOrch.nodeValue, 'Orchestrator');
+  assert.equal(keepCtx.nodeValue, 'Context');
+  console.log('PASS zh-TW 2.38 dynamic rules and proper-noun preservation');
+}

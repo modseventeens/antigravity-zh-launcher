@@ -1,147 +1,113 @@
-[简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [繁體中文](README.zh-TW.md)
+[繁體中文](README.md) · [简体中文](README.zh-CN.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-# Antigravity 多语言无损启动器 (`antigravity-zh-launcher`)
+# Antigravity 台灣繁體中文無損啟動器（2.38 強化版）
 
-> **适用系统**：macOS & Windows（内置系统原生脚本，**零 Node.js 运行时依赖**）  
-> **覆盖范围**：软件主界面、设置面板、MCP / 插件市场、Skills & Rules、Agents / 自动化、悬浮提示 (Tooltip)、首次协议引导页 + **AI 思考过程与回答全链路本地化**  
-> **支持语言**：9 国语言（简体中文 / 繁體中文 / 日本語 / 한국어 / Español / Français / Deutsch / Русский / Português）
+> **衍生來源與致謝**：本專案 Fork 自 **[guuguo/antigravity-zh-launcher](https://github.com/guuguo/antigravity-zh-launcher)**，底層無損注入架構、雙入口機制與多語系框架皆由原作者 **guuguo** 設計開發（上游基礎詞庫源自 **[yuexps/Antigravity-Hans](https://github.com/yuexps/Antigravity-Hans)**）。本分支依原始 [MIT License](LICENSE) 衍生維護，保留原作者版權與完整致謝。
 
-不解包、不改写 `app.asar`、不重签名破坏官方安装包。为你生成一个独立的「**Antigravity 中文**」（或任意目标语言）启动图标，与原版英文 `Antigravity` 双图标并存、随时切换，官方每次自动升级都不失效。
-
-> 💡 **同作者配套工具**：如果你同时在用 **Antigravity / Codex / Claude Code**，想在手机上扫码看进度、批权限或用 3D 看板统管多智能体，推荐搭配开源控制台 👉 **[RemoDeck](https://github.com/guuguo/remodeck)**（[更多工具见 hub.guuguo.top](https://hub.guuguo.top)）。
+**用外掛啟動器即時把 Google Antigravity 桌面版換成台灣繁體中文，完全不改寫原廠主程式。**  
+傳統中文化工具常直接拆開軟體的 `app.asar`（把前端介面打包起來的檔案包）重新打包，只要官方更新就會失效，在 macOS 上也容易觸發數位簽章毀損警告；這個啟動器改成在開啟時透過 **CDP**（Chrome DevTools Protocol，瀏覽器內建的本地偵錯介面）動態替換畫面文字，原版英文 `Antigravity` 完整保留，並新增獨立的 **`Antigravity 繁體中文`** 圖示讓你隨時切換。
 
 ---
 
-## ⚡ 为什么选择「无损启动器」而不是传统 `app.asar` 汉化补丁？
+## ✨ 這個 Fork 分支做了哪些強化？
 
-| 对比维度 | 传统改包方案（解包重写 `app.asar`） | 本项目 `antigravity-zh-launcher` |
-| :--- | :--- | :--- |
-| **原版安全性与签名** | 改写官方包体，macOS 需强制重签名，易触发 Gatekeeper 损坏拦截 | **100% 零修改原版文件**，保留 Google 官方代码签名 |
-| **应对官方版本更新** | Antigravity 每次升级都会覆盖 `app.asar`，必须重新打补丁 | **升级零冲突**，外挂启动器自动生效，无需重复折腾 |
-| **聊天与代码防误伤** | 全局子串/短词替换，**容易把对话气泡和代码里的英文误翻成中文** | **严格 DOM 边界隔离**，跳过用户消息、代码块、编辑器与回复正文 |
-| **AI 思考与输出语言** | 只汉化按钮菜单，AI 思考过程、计划书和回答仍经常飘回英文 | **联动全局语言规则插件**，界面 + 思考链路 + 终端摘要 + 回答统一语言 |
-| **原版英文对照需求** | 单包覆盖，想看英文原词必须先卸载还原再重启 | **原版与本地化双图标独立并存**，随时切回原版英文 |
-| **多语言与运行依赖** | 通常需先安装 Node.js 环境，仅支持中繁 | **零 Node.js 依赖**（macOS Bash+Python / Win 原生 PowerShell），支持 **9 国语言** |
+| 強化項目                             | 具體改動內容                                                                                                                                                      | 解決的問題                          |
+|:-------------------------------- |:----------------------------------------------------------------------------------------------------------------------------------------------------------- |:------------------------------ |
+| **補齊 Antigravity `2.38.0` 新版介面** | 在 [zh-TW.json](locales/zh-TW.json) 新增超過 80 條設定頁、權限選單、模型額度、遠端環境（Environment）、自動化排程、右鍵選單與概覽區塊翻譯                                                               | 解決升級至 `2.38.0` 後新版介面大量維持英文的缺口  |
+| **動態數字與排程即時換算**                  | 在 [overlay.js](lib/overlay.js) 新增 6 組動態比對規則，支援每週／5 小時額度倒數、`Resets in`、已用百分比與 Token 數量、排程日期（月／週／日）、模型強度與回饋信箱                                                 | 讓會隨時間與帳號變動的數字與字串也能穩定顯示繁體中文     |
+| **台灣工程實務專有名詞校對**                 | 統一保留 `Antigravity`、`MCP`、`Orchestrator`、`Context`／`Context Window`、`Proxy`、`Pull Requests`、`Bug`、`New` 標籤、`Enter`／`Cmd+Enter` 等英文專有名詞，並修正「方案額度」等用詞          | 避免過度直譯造成工程名詞混淆，貼近台灣開發與 AI 教學習慣 |
+| **預設直接安裝繁體中文**                   | 將 [install.sh](install.sh)、[install.ps1](install.ps1)、[uninstall.sh](uninstall.sh) 與 [uninstall.ps1](uninstall.ps1) 的預設 `--lang` 調整為 `zh-TW`（仍保留全部 9 種語言可選） | 台灣使用者執行一行指令即可安裝繁體中文版，不必額外記參數   |
 
 ---
 
-## 📸 实机效果展示
+## ⚡ 為什麼選擇「無損啟動器」而不是 `app.asar` 改包？
 
-### 1. 主工作台 + AI 思考与工具链路全中文
-![Antigravity 主界面与 AI 中文思考实拍](docs/assets/real-ui-zh.png)
+| 對比項目           | 傳統改包方案（解包重寫 `app.asar`）     | 本專案（`antigravity-zh-launcher`）                               |
+|:-------------- |:--------------------------- |:------------------------------------------------------------ |
+| **原版安全與簽章**    | 改寫官方檔案，macOS 需強制重簽章，易觸發系統攔截 | **不修改任何原版檔案**，保留 Google 官方數位簽章                               |
+| **官方自動更新**     | 每次更新都會覆蓋 `app.asar`，必須等補丁重打 | **升級後繼續生效**，新按鈕頂多暫時維持英文                                      |
+| **對話與程式碼保護**   | 全域字串替換容易誤傷程式碼與對話內容          | **嚴格 DOM 邊界隔離**，跳過編輯器、終端機、程式碼與對話正文                           |
+| **AI 思考與回覆語言** | 只改介面文字，AI 思考步驟與回答仍常跳回英文     | **連動繁體中文 Prompt 外掛**，介面、思考摘要與回覆一致使用繁體中文                      |
+| **執行環境依賴**     | 多數改包腳本需預先安裝 Node.js         | **免裝 Node.js**（macOS 用內建 Bash＋Python；Windows 用原生 PowerShell） |
+| **雙版本並存**      | 覆蓋單一程式，想看英文原詞需先還原           | **中英文雙圖示並存**，隨時切回原版英文                                        |
 
-### 2. 设置面板（外观 / 执行 / 权限 / 快捷键 / 模型额度）深度汉化
-![Antigravity 设置面板汉化实拍](docs/assets/real-settings-zh.png)
+---
 
-### 3. 自定义面板（插件市场 / MCP 服务器 / Skills & Rules / 智能体）
-![Antigravity 插件市场与 MCP 面板实拍](docs/assets/real-mcp-zh.png)
+## 🚀 一行指令快速安裝（預設安裝繁體中文 `zh-TW`）
 
-### 4. 首次启动引导协议页 & 原版双图标独立并存
-| 首次启动协议与设置引导 | 原版与本地化双图标并存 |
-| --- | --- |
-| ![首次启动引导页汉化](docs/assets/real-welcome-zh.png) | ![原版与中文双图标](docs/assets/real-dual-icons.png) |
+請先安裝官方 [Google Antigravity](https://antigravity.google) 桌面版（不需安裝 Node.js）。
+
+### macOS（在 Terminal.app 執行）
+
+1. 先打開 macOS 內建的「終端機（Terminal.app）」，貼上以下指令按 Enter：
+   
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/modseventeens/antigravity-zh-launcher/main/install.sh | bash
+   ```
+2. 安裝完成後，如果原版 `Antigravity` 正在執行，請先按 **`Cmd + Q`** 完全結束（並確認螢幕右上角選單列沒有 Antigravity 圖示；建議進設定把 `Keep In Menu Bar` 關掉，避免卡在背景）。
+3. 到「應用程式」點擊 **`Antigravity 繁體中文`** 圖示即可啟動。
+
+### Windows（在 PowerShell 執行）
+
+```powershell
+irm https://raw.githubusercontent.com/modseventeens/antigravity-zh-launcher/main/install.ps1 | iex
+```
+
+安裝完成後，從桌面或開始選單點擊 **`Antigravity 繁體中文`** 即可啟動。
 
 <details>
-<summary>🌍 点击展开其余 8 国语言实机截图（繁體中文 / 日本語 / 한국어 / Español / Français / Deutsch / Русский / Português）</summary>
+<summary>🌐 若要安裝其他 8 種語言（例如日語 ja、簡體中文 zh-CN），可加上 --lang 參數</summary>
 
-| 日本語 (`ja`) | 한국어 (`ko`) |
-| --- | --- |
-| ![Antigravity 日本語 UI](docs/assets/real-ui-ja.png) | ![Antigravity 한국어 UI](docs/assets/real-ui-ko.png) |
+* **macOS**：`curl -fsSL https://raw.githubusercontent.com/modseventeens/antigravity-zh-launcher/main/install.sh | bash -s -- --lang ja`
+* **Windows PowerShell**：`& ([scriptblock]::Create((irm https://raw.githubusercontent.com/modseventeens/antigravity-zh-launcher/main/install.ps1))) --lang ja`
 
-| 繁體中文 (`zh-TW`) | Español (`es`) |
-| --- | --- |
-| ![Antigravity 繁體中文 UI](docs/assets/real-ui-zh-tw.png) | ![Antigravity Español UI](docs/assets/real-ui-es.png) |
-
-| Français (`fr`) | Deutsch (`de`) |
-| --- | --- |
-| ![Antigravity Français UI](docs/assets/real-ui-fr.png) | ![Antigravity Deutsch UI](docs/assets/real-ui-de.png) |
-
-| Русский (`ru`) | Português (`pt-BR`) |
-| --- | --- |
-| ![Antigravity Русский UI](docs/assets/real-ui-ru.png) | ![Antigravity Português UI](docs/assets/real-ui-pt-br.png) |
+| 語言代碼 (`--lang`) | 語言名稱               | 建立的啟動入口                 | 指令別名        |
+|:--------------- |:------------------ |:----------------------- |:----------- |
+| `zh-TW`         | 繁體中文（本分支預設）        | `Antigravity 繁體中文`      | `agy-zh-tw` |
+| `zh-CN`         | 简体中文               | `Antigravity 中文`        | `agy-zh`    |
+| `ja`            | 日本語                | `Antigravity 日本語`       | `agy-ja`    |
+| `ko`            | 한국어                | `Antigravity 한국어`       | `agy-ko`    |
+| `es`            | Español            | `Antigravity Español`   | `agy-es`    |
+| `fr`            | Français           | `Antigravity Français`  | `agy-fr`    |
+| `de`            | Deutsch            | `Antigravity Deutsch`   | `agy-de`    |
+| `ru`            | Русский            | `Antigravity Русский`   | `agy-ru`    |
+| `pt-BR`         | Português (Brasil) | `Antigravity Português` | `agy-pt-br` |
 
 </details>
 
 ---
 
-## 🚀 一行命令极速安装
+## 🛠️ 日常使用與徹底解除安裝
 
-安装前请先安装官方 [Google Antigravity](https://antigravity.google)。无需安装 Node.js。
+* **開啟繁體中文版**：點擊 **`Antigravity 繁體中文`** 圖示，或在終端機執行 `agy-zh-tw start`。
+* **切回英文原版**：完全退出後點擊原本的 **`Antigravity`** 圖示即可，繁中語言外掛會自動關閉。
+* **從本機資料夾安裝**：若已將專案下載或 `git clone` 到電腦，在專案根目錄執行 `bash install.sh`（macOS）或 `.\install.ps1`（Windows）即可離線安裝。
 
-### 默认安装（简体中文 `Antigravity 中文`）
+**常用管理指令（macOS / Windows 皆可使用對應別名）：**
 
-**macOS（终端运行）：**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/guuguo/antigravity-zh-launcher/main/install.sh | bash
+agy-zh-tw status                 # 查看雙入口、外掛與背景監看狀態
+agy-zh-tw prompt on|off|status   # 手動開關或檢查繁體中文 AI 規則外掛
+agy-zh-tw build-overlay          # 更新本地詞庫後重新生成覆蓋腳本
 ```
 
-**Windows（PowerShell 运行）：**
-```powershell
-irm https://raw.githubusercontent.com/guuguo/antigravity-zh-launcher/main/install.ps1 | iex
-```
+**徹底解除安裝（完全復原、不留殘檔）：**
 
-### 安装其他语言入口（以日语 `ja` 为例，9 国语言可同时并存）
-
-**macOS：**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/guuguo/antigravity-zh-launcher/main/install.sh | bash -s -- --lang ja
+# macOS
+curl -fsSL https://raw.githubusercontent.com/modseventeens/antigravity-zh-launcher/main/uninstall.sh | bash -s -- --purge
 ```
 
-**Windows PowerShell：**
-```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/guuguo/antigravity-zh-launcher/main/install.ps1))) --lang ja
-```
-
-| 语言代码 (`--lang`) | 语言名称 | 生成的桌面/启动台入口 | 命令行别名 |
-| :--- | :--- | :--- | :--- |
-| `zh-CN` | 简体中文（默认） | `Antigravity 中文` | `agy-zh` |
-| `zh-TW` | 繁體中文 | `Antigravity 繁體中文` | `agy-zh-tw` |
-| `ja` | 日本語 | `Antigravity 日本語` | `agy-ja` |
-| `ko` | 한국어 | `Antigravity 한국어` | `agy-ko` |
-| `es` | Español | `Antigravity Español` | `agy-es` |
-| `fr` | Français | `Antigravity Français` | `agy-fr` |
-| `de` | Deutsch | `Antigravity Deutsch` | `agy-de` |
-| `ru` | Русский | `Antigravity Русский` | `agy-ru` |
-| `pt-BR` | Português (Brasil) | `Antigravity Português` | `agy-pt-br` |
-
----
-
-## 🛠️ 日常使用、更新与无痕卸载
-
-- **日常启动**：直接从 macOS「应用程序 / 启动台」或 Windows「桌面 / 开始菜单」点击 **`Antigravity 中文`**（或对应语言图标）即可。
-- **切回纯正英文原版**：退出当前会话后，直接点击原本的 **`Antigravity`** 图标——注入器与中文 Prompt 规则会自动关闭，100% 原生英文体验。
-- **刷新最新词库**：重新运行上面的安装命令，或执行 `agy-zh build-overlay --force`。
-
-**常用 CLI 命令：**
-```bash
-agy-zh status                # 查看当前本地化状态与进程信息
-agy-zh prompt on|off|status  # 单独开关或查看 AI 语言规则插件
-agy-zh build-overlay --force # 强制重新构建最新覆盖词库脚本
-```
-
-**一键干净卸载：**
-```bash
-# macOS（卸载简体中文并清理缓存；其他已安装语言不受影响）
-curl -fsSL https://raw.githubusercontent.com/guuguo/antigravity-zh-launcher/main/uninstall.sh | bash -s -- --lang zh-CN --purge
-```
 ```powershell
 # Windows PowerShell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/guuguo/antigravity-zh-launcher/main/uninstall.ps1))) --lang zh-CN --purge
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/modseventeens/antigravity-zh-launcher/main/uninstall.ps1))) --purge
 ```
 
-本地仓库安装/卸载同样支持：`bash install.sh --lang zh-CN`、`bash uninstall.sh --lang zh-CN --purge`（附加参数：`--no-shortcut`、`--update-engine`、`--dry-run`、`--help`；Windows 亦兼容 `-Lang`、`-NoShortcut`、`-UpdateEngine`、`-DryRun`）。
-
 ---
 
-## 🔍 工作原理与技术边界说明
+## 🧪 開發者驗證測試
 
-1. **零二进制入侵**：通过本地回环（`127.0.0.1`）CDP 协议在窗口加载时动态挂载渲染层翻译字典（590+ 精确词条 + 20 组动态正则模板 + `Intl.RelativeTimeFormat` 相对时间与欢迎语模板），退出即释放，不改动 `Antigravity.app` / 安装目录内任何字节。
-2. **绝不污染对话与代码**：运行时自动跳过 `.monaco-editor`、`.xterm`、`<code>`、`<pre>`、用户提问气泡与 AI 回复正文，只翻译 UI 控件、设置项、面板说明与悬浮提示，解决传统汉化包“把聊天里的英文单词也硬翻成中文”的痛点。
-3. **原生系统顶栏边界（路线取舍）**：因坚持不解包修改 Electron 主进程 `app.asar`，macOS 屏幕最顶部的系统原生菜单栏（`File / Edit / View`）保持系统原样，以此换取官方代码签名完整与升级零损坏。
-
----
-
-## 🧪 本地验证测试
+修改詞庫或 `lib/overlay.js` 後，可在本機執行完整回歸測試：
 
 ```bash
 python3 tests/test_launcher.py
@@ -149,11 +115,14 @@ node tests/overlay.test.js
 # Windows PowerShell: & .\tests\powershell.test.ps1
 ```
 
-## 🔗 同系列配套开源工具
-
-- **[RemoDeck](https://github.com/guuguo/remodeck)** — 电脑与手机统一远程控制 **Antigravity / Codex / Claude Code / Grok** 的自托管控制台，支持 5 秒扫码审批权限、多账号额度分离与 3D 梦工厂实时看板。
-- **[guuguo 工具主页](https://hub.guuguo.top)** — 查看更多开源桌面工具与 AI 工作流项目。
-
 ---
 
-[官网介绍页](https://hub.guuguo.top/antigravity-zh) · [MIT License](LICENSE) · [基础中文词库致谢](https://github.com/yuexps/Antigravity-Hans) · [CLI 详细说明](docs/usage.en.md)
+## 🙏 原作者致謝與授權
+
+* **上游原創專案**：**[guuguo/antigravity-zh-launcher](https://github.com/guuguo/antigravity-zh-launcher)**（作者：guuguo）
+* **上游簡中基礎詞庫**：**[yuexps/Antigravity-Hans](https://github.com/yuexps/Antigravity-Hans)**
+* **原作者相關工具**：
+  * **[RemoDeck](https://github.com/guuguo/remodeck)** — 電腦與手機統一遠端控制 **Antigravity / Codex / Claude Code / Grok** 的自託管控制台
+  * **[guuguo 工具主頁](https://hub.guuguo.top)** — 原作者開發的其他桌面工具與 AI 工作流專案
+
+[MIT License](LICENSE) · [上游介紹頁](https://hub.guuguo.top/antigravity-zh) · [CLI 詳細說明](docs/usage.en.md)

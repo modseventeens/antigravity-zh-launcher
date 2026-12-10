@@ -3,7 +3,7 @@
     try { Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force -ErrorAction SilentlyContinue } catch {}
     try { [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false) } catch {}
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-    $RepoRawBase = if ($env:AGY_ZH_REPO_RAW) { $env:AGY_ZH_REPO_RAW } else { 'https://raw.githubusercontent.com/guuguo/antigravity-zh-launcher/main' }
+    $RepoRawBase = if ($env:AGY_ZH_REPO_RAW) { $env:AGY_ZH_REPO_RAW } else { 'https://raw.githubusercontent.com/modseventeens/antigravity-zh-launcher/main' }
     $tempRoot = $null
     try {
         $SourceRoot = $PSScriptRoot
@@ -18,7 +18,7 @@
         $options = Read-AgyOptions -Arguments $args -Switches @('--update-engine','-UpdateEngine','--no-shortcut','-NoShortcut','--dry-run','-DryRun')
         if ($options.Help) {
             Write-Host 'install.ps1 [--lang <code>] [--update-engine] [--no-shortcut] [--dry-run]'
-            Write-Host ("Languages: zh-CN zh-TW ja ko es fr de ru pt-BR. Default: zh-CN / Antigravity " + [regex]::Unescape('\u4e2d\u6587'))
+            Write-Host ("Languages: zh-CN zh-TW ja ko es fr de ru pt-BR. Default: zh-TW / Antigravity " + [regex]::Unescape('\u7e41\u9ad4\u4e2d\u6587'))
             return
         }
         $Lang = $options.Lang
