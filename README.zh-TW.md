@@ -1,6 +1,6 @@
 [繁體中文](README.md) · [简体中文](README.zh-CN.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-# Antigravity 台灣繁體中文無損啟動器（2.38 強化版）
+# Antigravity 台灣繁體中文無損啟動器（2.41.1 強化版）
 
 > **衍生來源與致謝**：本專案 Fork 自 **[guuguo/antigravity-zh-launcher](https://github.com/guuguo/antigravity-zh-launcher)**，底層無損注入架構、雙入口機制與多語系框架皆由原作者 **guuguo** 設計開發（上游基礎詞庫源自 **[yuexps/Antigravity-Hans](https://github.com/yuexps/Antigravity-Hans)**）。本分支依原始 [MIT License](LICENSE) 衍生維護，保留原作者版權與完整致謝。
 
@@ -13,9 +13,9 @@
 
 | 強化項目                             | 具體改動內容                                                                                                                                                      | 解決的問題                          |
 |:-------------------------------- |:----------------------------------------------------------------------------------------------------------------------------------------------------------- |:------------------------------ |
-| **補齊 Antigravity `2.38.0` 新版介面** | 在 [zh-TW.json](locales/zh-TW.json) 新增超過 80 條設定頁、權限選單、模型額度、遠端環境（Environment）、自動化排程、右鍵選單與概覽區塊翻譯                                                               | 解決升級至 `2.38.0` 後新版介面大量維持英文的缺口  |
-| **動態數字與排程即時換算**                  | 在 [overlay.js](lib/overlay.js) 新增 6 組動態比對規則，支援每週／5 小時額度倒數、`Resets in`、已用百分比與 Token 數量、排程日期（月／週／日）、模型強度與回饋信箱                                                 | 讓會隨時間與帳號變動的數字與字串也能穩定顯示繁體中文     |
-| **台灣工程實務專有名詞校對**                 | 統一保留 `Antigravity`、`MCP`、`Orchestrator`、`Context`／`Context Window`、`Proxy`、`Pull Requests`、`Bug`、`New` 標籤、`Enter`／`Cmd+Enter` 等英文專有名詞，並修正「方案額度」等用詞          | 避免過度直譯造成工程名詞混淆，貼近台灣開發與 AI 教學習慣 |
+| **補齊 Antigravity `2.41.1` 新版介面** | 在 [zh-TW.json](locales/zh-TW.json) 新增超過 115 條設定頁、權限選單、模型額度（含 0% 上限提示）、遠端環境（Environment）、側面板、對話分組選單、專案權限與自動化排程翻譯 | 解決升級至 `2.41.1` 後新版介面大量維持英文的缺口 |
+| **動態數字與排程即時換算** | 在 [overlay.js](lib/overlay.js) 新增多組動態比對規則，支援每週／5 小時額度倒數（含用盡 0% 重置）、`Resets in`、已用百分比與 Token 數量、排程日期（月／週／日）、模型強度與回饋信箱 | 讓會隨時間與帳號變動的數字與字串也能穩定顯示繁體中文 |
+| **台灣工程實務專有名詞校對** | 統一保留 `Antigravity`、`MCP`、`Model Context Protocol`、`Orchestrator`、`Context`／`Context Window`、`Sandbox`、`Proxy`、`Cookie`、`Pull Requests`、`Bug`、`New` 標籤、`Enter`／`Cmd+Enter` 等英文專有名詞，並修正「方案額度」等用詞 | 避免過度直譯造成工程名詞混淆，貼近台灣開發與 AI 教學習慣 |
 | **預設直接安裝繁體中文**                   | 將 [install.sh](install.sh)、[install.ps1](install.ps1)、[uninstall.sh](uninstall.sh) 與 [uninstall.ps1](uninstall.ps1) 的預設 `--lang` 調整為 `zh-TW`（仍保留全部 9 種語言可選） | 台灣使用者執行一行指令即可安裝繁體中文版，不必額外記參數   |
 
 ---
