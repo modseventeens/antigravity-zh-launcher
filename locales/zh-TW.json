@@ -778,7 +778,16 @@
     "MCP tools": "MCP 工具",
     "Configure external tools via Model Context Protocol.": "透過 Model Context Protocol 設定外部工具。",
     "Plugin permissions": "外掛權限",
-    "Changes plugins can make without asking.": "外掛無須詢問即可執行的變更。"
+    "Changes plugins can make without asking.": "外掛無須詢問即可執行的變更。",
+    "Last Updated": "最後更新時間",
+    "Last Prompt": "最後提問時間",
+    "Last Activity": "最後活動時間",
+    "Any time": "不限時間",
+    "Show Automations": "顯示自動化任務",
+    "Show Plugins": "顯示外掛",
+    "Pull Requests": "合併請求 (PR)",
+    "Control what the agent can access and run without asking for approval.": "控制代理程式無須詢問核准即可存取與執行的項目。",
+    "Settings for conversations outside of projects.": "未歸入專案的對話設定。"
   },
   "greetings": [
     "你好，{name}，今天想完成什麼？",
