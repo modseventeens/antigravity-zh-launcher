@@ -248,7 +248,9 @@ console.log('PASS language switch ja -> ko -> original -> ko');
   const weeklyHit = text('You have hit your weekly limit, it refreshes in 2 days, 19 hours. If on a supported paid plan, you can use AI credits in the interim or upgrade to a higher tier.');
   const weeklyHit5hNa = text('You have hit your weekly limit, the 5-hour limit does not currently apply. Your weekly limit will fully refresh in 2 days, 19 hours.');
   const mcpTools = text('MCP tools');
-  const nodes = [weekly, fiveHour, resets, pctUsed, pctLeft, tokensOf, feedbackAs, plan, effortParen, effortPlain, dateYmd, dateMd, schedMonthly, keepNew, keepOrch, keepCtx, sandboxRule, weeklyHit, weeklyHit5hNa, mcpTools];
+  const pullRequests = text('Pull Requests');
+  const lastUpdated = text('Last Updated');
+  const nodes = [weekly, fiveHour, resets, pctUsed, pctLeft, tokensOf, feedbackAs, plan, effortParen, effortPlain, dateYmd, dateMd, schedMonthly, keepNew, keepOrch, keepCtx, sandboxRule, weeklyHit, weeklyHit5hNa, mcpTools, pullRequests, lastUpdated];
   const document = {
     readyState: 'complete', documentElement: {lang: 'en'},
     createTreeWalker() { let i = 0; return {nextNode: () => nodes[i++] || null}; }
@@ -279,5 +281,7 @@ console.log('PASS language switch ja -> ko -> original -> ko');
   assert.equal(weeklyHit.nodeValue, '你已達到每週額度上限，將於 2 天 19 小時後重置。若使用支援的付費方案，期間可先消耗 AI 點數，或升級至更高方案。');
   assert.equal(weeklyHit5hNa.nodeValue, '你已達到每週額度上限，目前不適用每 5 小時額度限制。每週額度將於 2 天 19 小時後完全重置。');
   assert.equal(mcpTools.nodeValue, 'MCP 工具');
-  console.log('PASS zh-TW 2.41.1 dynamic rules and proper-noun preservation');
+  assert.equal(pullRequests.nodeValue, '合併請求 (PR)');
+  assert.equal(lastUpdated.nodeValue, '最後更新時間');
+  console.log('PASS zh-TW 2.42.0 dynamic rules and proper-noun preservation');
 }
